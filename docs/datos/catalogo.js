@@ -120,5 +120,26 @@ window.APPS = [
     abrir: 'Nutrition-and-Digestion.html',
     idioma: 'Inglés y español',
     fecha: '2026-11-20'
+  },
+  {
+    nombre: 'Matemáticas · Las fracciones',
+    curso: '6-primaria',
+    asignatura: 'matematicas',
+    descripcion: 'Trece lecciones cortas: qué es una fracción, equivalentes, simplificar, comparar y operar, con dibujos para tocar, pistas paso a paso, minijuegos y un examen de cinco niveles. Contenido adaptado para alumnado con TEL.',
+    zip: 'descargas/mates-fracciones.zip',
+    peso: 89781,
+    abrir: 'Fracciones.html',
+    fecha: '2026-11-24'
+  },
+  {
+    nombre: 'Potencias, raíces y porcentajes',
+    curso: '3-eso',
+    asignatura: 'matematicas',
+    descripcion: 'Potencias, raíces, porcentajes y problemas, con lecciones visuales, explicaciones paso a paso, pistas, ejercicios nuevos de cada tipo y un simulacro de examen.',
+    zip: 'descargas/potencias-raices-porcentajes.zip',
+    peso: 191800,
+    abrir: 'Potencias-Raices-Porcentajes.html',
+    nota: 'Lee los textos en voz alta con la voz de tu ordenador.',
+    fecha: '2026-11-24'
   }
 ];

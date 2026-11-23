@@ -247,7 +247,7 @@
   }
 
   /* ---------- Aviso «Últimos temas subidos» de la portada (apps con fecha de los últimos 30 días) ---------- */
-  var DIAS_NOVEDAD = 30, MAX_NOVEDADES = 3;
+  var DIAS_NOVEDAD = 30, MAX_NOVEDADES = 12; // se ven 3; si hay más, la lista se desplaza dentro de la caja
   var $nov = document.getElementById('novedades');
   if ($nov) {
     var hoy = Date.now();
@@ -263,6 +263,39 @@
           (donde ? ' <span class="novedades__donde">' + esc(donde) + '</span>' : '') + '</li>';
       }).join('') + '</ul>';
       $nov.hidden = false;
+      /* Más de 3: la lista se desplaza dentro de la caja, con una barra dibujada que se ve siempre
+         (la del sistema se oculta sola en Mac y en móviles). La barra se puede arrastrar o pulsar. */
+      var $lista = $nov.querySelector('ul');
+      var $marco = document.createElement('div'); $marco.className = 'novedades__marco';
+      $lista.parentNode.insertBefore($marco, $lista); $marco.appendChild($lista);
+      var $barra = document.createElement('div'); $barra.className = 'novedades__barra'; $barra.setAttribute('aria-hidden', 'true');
+      var $pulgar = document.createElement('div'); $pulgar.className = 'novedades__pulgar';
+      $barra.appendChild($pulgar); $marco.appendChild($barra);
+      var actualizar = function () {
+        var alto = $lista.clientHeight, total = $lista.scrollHeight, desborda = total > alto + 1;
+        $marco.classList.toggle('desplaza', desborda);
+        $lista.classList.toggle('al-final', !desborda || $lista.scrollTop + alto >= total - 2);
+        if (desborda) {
+          var hp = Math.max(18, alto * alto / total);
+          $pulgar.style.height = hp + 'px';
+          $pulgar.style.transform = 'translateY(' + ($lista.scrollTop / (total - alto)) * (alto - hp) + 'px)';
+          $lista.tabIndex = 0; $lista.setAttribute('aria-label', 'Temas recientes: desplaza la lista para ver más');
+        } else { $lista.removeAttribute('tabindex'); $lista.removeAttribute('aria-label'); }
+      };
+      $barra.addEventListener('pointerdown', function (ev) {
+        ev.preventDefault();
+        var r = $barra.getBoundingClientRect(), hp = $pulgar.offsetHeight;
+        var mover = function (e) {
+          var f = Math.min(1, Math.max(0, (e.clientY - r.top - hp / 2) / (r.height - hp)));
+          $lista.scrollTop = f * ($lista.scrollHeight - $lista.clientHeight);
+        };
+        mover(ev); $barra.setPointerCapture(ev.pointerId);
+        $barra.onpointermove = mover;
+        $barra.onpointerup = $barra.onpointercancel = function () { $barra.onpointermove = null; };
+      });
+      $lista.addEventListener('scroll', actualizar, { passive: true });
+      window.addEventListener('resize', actualizar);
+      actualizar();
     }
   }
 
