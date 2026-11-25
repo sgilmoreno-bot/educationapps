@@ -141,5 +141,16 @@ window.APPS = [
     abrir: 'Potencias-Raices-Porcentajes.html',
     nota: 'Lee los textos en voz alta con la voz de tu ordenador.',
     fecha: '2026-11-24'
+  },
+  {
+    nombre: 'The Bourgeois Revolutions · Las revoluciones burguesas',
+    curso: '3-eso',
+    asignatura: 'historia',
+    descripcion: 'La Revolución americana, la Revolución francesa, Napoleón, los Borbones, el Imperio español en América y la ciencia y el arte de los siglos XVII y XVIII, en 19 lecciones con mapas, líneas temporales, actividades, redacción en inglés, lo imprescindible de cada módulo y examen final.',
+    zip: 'descargas/Historia-Revoluciones-Burguesas.zip',
+    peso: 197957,
+    abrir: 'Historia-Revoluciones-Burguesas.html',
+    idioma: 'Inglés y español',
+    fecha: '2026-11-25'
   }
 ];
